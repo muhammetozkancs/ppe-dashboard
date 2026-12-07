@@ -1,0 +1,41 @@
+@startuml use-case-diyagrami
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title KKD Tespit Sistemi - Use Case Diyagramı
+
+actor "Vardiya Amiri" as VA
+actor "İSG Sorumlusu" as ISG
+actor "Sistem Yöneticisi" as SY
+
+rectangle "KKD Tespit Sistemi\n(UNO Q + Web Dashboard)" {
+  usecase "UC-01\nİhlal Uyarısını Görüntüle" as UC1
+  usecase "UC-02\nİhlali Kapat" as UC2
+  usecase "UC-03\nSistem Durumunu Kontrol Et" as UC3
+  usecase "UC-04\nKKD Kurallarını Tanımla" as UC4
+  usecase "UC-05\nİhlal Raporunu İncele" as UC5
+  usecase "UC-06\nRaporu Dışa Aktar" as UC6
+  usecase "UC-07\nKameraları Yönet" as UC7
+  usecase "UC-08\nBölgeleri Tanımla" as UC8
+  usecase "UC-09\nKullanıcı Hesaplarını Yönet" as UC9
+}
+
+VA -- UC1
+VA -- UC2
+VA -- UC3
+
+ISG -- UC4
+ISG -- UC5
+
+SY -- UC7
+SY -- UC8
+SY -- UC9
+
+UC6 .> UC5 : <<extend>>
+
+note right of SY
+  Rolün ayrı mı olacağı
+  ekiple netleşecek
+end note
+@enduml
